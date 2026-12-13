@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Blog Posts{% endblock %}
+{% block content %}
+<h1>My Blog Posts</h1>
+<p>Browse all published posts below.</p>
+{% for post in posts %}
+<div class="post-card">
+<!-- <h2>{{ post.title }}</h2>
+<p>{{ post.content }}</p>
+<p>Category: {{ post.category.name }}</p>
+<p>Author: {{ post.author }}</p> -->
+
+<div class="post-header">
+<h2>{{ post.title }}</h2>
+<span class="post-author">
+       By {{ post.author }}
+</span>
+</div>
+<p>{{ post.content }}</p>
+<p class="post-category">
+   Category: {{ post.category.name }}
+</p>
+
+
+
+<form method="POST"
+         action="{{ url_for('delete_post', post_id=post.id) }}">
+<button type="submit">Delete Post</button>
+</form>
+<!-- <a href="{{ url_for('edit_post', post_id=post.id) }}">
+       Edit Post
+</a> -->
+
+<a href="{{ url_for('edit_post', post_id=post.id) }}"
+  class="edit-button">
+   Edit Post
+</a>
+
+<div class="comments-section">
+<h3>Comments</h3>
+       {% for comment in post.comments %}
+<div class="comment">
+<strong>{{ comment.author or 'Anonymous' }}</strong>
+<p>{{ comment.content }}</p>
+</div>
+       {% endfor %}
+<form method="POST"
+             action="{{ url_for('add_comment', post_id=post.id) }}">
+<input type="text" name="author"
+                  placeholder="Your Name (Optional)">
+<textarea name="content"
+                     placeholder="Add a comment..."
+                     required></textarea>
+<button type="submit">Submit Comment</button>
+</form>
+</div>
+</div>
+{% else %}
+<p>No blog posts have been published yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+<p class="hero-tag">WELCOME TO MY WEBSITE</p>
+<h1>My Blog App</h1>
+<h2>Ideas. Projects. Creativity.</h2>
+<p class="hero-description">
+
+        Welcome to my personal blog.
+
+        Explore my projects, read my posts,
+
+        and follow my journey as I continue
+
+        learning and developing new skills.
+</p>
+<div class="hero-buttons">
+<a href="{{ url_for('blog_posts') }}" class="hero-btn">
+
+            Explore Blog
+</a>
+<a href="{{ url_for('create_post') }}" class="hero-btn secondary">
+
+            Create a Post
+</a>
+</div>
+</section>
+
+{% endblock %}
+ 

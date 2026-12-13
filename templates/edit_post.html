@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Blog Post {% endblock %}
+
+{% block content %}
+    <h2>Edit Blog Post</h2>
+    <form method="post">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" value="{{ post.title }}" required>
+        <br><br>
+        <label for="author">Author:</label><br>
+        <input type="text" id="author" name="author" value="{{ post.author or ' '}}">
+        <br><br>
+        <label for="content">Content:</label><br>
+        <textarea id="content" name="content" required>{{ post.content }}</textarea>
+        <br><br>
+        <label>Category:</label><br>
+        <select name="category_id" required>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if category.id == post.category_id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button type="submit">Update Post</button>
+        <a href="{{ url_for('home') }}">
+            <button type="button">Cancel</button>
+        </a>
+    </form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}My Portfolio{% endblock %}
+
+{% block content %}
+    <h1>My Portfolio</h1>
+    <p>Welcome to my portfolio! This page showcases my work and skills.</p>
+    <hr>
+<section class="about-me">
+<h2>About Me</h2>
+<p>
+       I am a student at Dunwoody College working toward
+       a career in Information Technology and Cloud Engineering.
+       I enjoy watching movies at the movie theater, listening to music, and playing video games.
+</p>
+<p>
+       My goal is to continue developing my programming skills
+       and gain hands-on experience with cloud technologies.
+</p>
+</section>
+<hr>
+<section class="skills">
+<h2>Technical Skills</h2>
+<ul>
+<li>Python</li>
+<li>Flask</li>
+<li>SQLite</li>
+<li>HTML and CSS</li>
+<li>AWS, AZURE Cloud Computing</li>
+<li>Git and GitHub</li>
+</ul>
+</section>
+<hr>
+<hr>
+<section class="education">
+<h2>Education</h2>
+<h3>Dunwoody College of Technology</h3>
+<p>Field of Study: Information Technology</p>
+<p>Career Goal: Cloud Engineer</p>
+<p>Currently developing skills in programming,
+   networking, Linux, and cloud computing.</p>
+</section>
+<hr>
+    <hr>
+    <h2>My Projects</h2>
+    <div class="project-card">
+        <h3>1. My simple Blog app</h3>
+        <p>
+            A blog application built using Flask, SQLAlchemy, and SQLite. It allows users to create, edit, and delete blog posts, as well as add categories and comments.
+        </p>
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>Create, edit, and delete blog posts</li>
+            <li>Add and manage categories</li>
+            <li>Add comments to blog posts</li>
+        </ul>
+
+        <p><strong>Technologies Used:</strong> Flask, SQLAlchemy, SQLite, HTML, CSS</p>
+        <p>
+            <a href="{{ url_for('home') }}">Open My Blog App</a>
+        </p>
+    </div>
+{% endblock %}
